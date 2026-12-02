@@ -1,13 +1,14 @@
 public class MarketRunner {
     public static void main(String[] args){
         PriceFeed feed = new PriceFeed("AAPL");
-        MarketMonitor market = new MarketMonitor();
+        MarketMonitor monitor = new MarketMonitor();
         int count=0;
+
         try{
             while(count!=50){
                 double price=feed.fetchPrice();
-                market.processTick(price);
-                System.out.println(market);
+                monitor.processTick(price);
+                System.out.println(monitor);
                 Thread.sleep(5000);
                 count++;
 
